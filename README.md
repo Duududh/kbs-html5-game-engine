@@ -1,16 +1,31 @@
-## Hi there 👋
+# KBS HTML5 Game Engine
 
-<!--
-**Duududh/Duududh** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+An open-source browser game engine project developed by KBS GAMER Studio.
 
-Here are some ideas to get you started:
+## Development Roadmap
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- WebGL 3D rendering
+- Racing physics
+- Mobile touch and motion controls
+- Bluetooth gamepad support
+- Cross-platform browser compatibility
+- Playable racing demo
+- Performance optimization
+
+## Project Status
+
+Early development — version 0.1.0 planned.
+
+## Contributions
+
+Developers are welcome to contribute code, documentation, bug reports and performance improvements.
+
+## License
+
+MIT License.
+
+## Developer
+
+KBS GAMER Studio
+
+https://www.kbsgamer.com
