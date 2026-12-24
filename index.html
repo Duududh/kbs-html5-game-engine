@@ -1,0 +1,103 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>KBS Racing Engine v0.1.0</title>
+<style>
+*{box-sizing:border-box;touch-action:none}
+body{margin:0;background:#080b14;color:white;font-family:Arial;overflow:hidden}
+canvas{display:block}
+#hud{position:absolute;top:15px;left:15px;font-size:20px;pointer-events:none}
+#controls{position:absolute;bottom:20px;width:100%;display:flex;justify-content:space-around}
+button{background:#12365b;color:white;border:2px solid #39bfff;border-radius:18px;padding:22px;font-size:24px}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">KBS RACING<br><span id="score"></span></div>
+<div id="controls">
+<button id="left">◀</button>
+<button id="brake">BRAKE</button>
+<button id="right">▶</button>
+</div>
+<script>
+const c=document.getElementById('game');
+const ctx=c.getContext('2d');
+const keys={};
+let x=0,speed=0,distance=0,phase=0;
+function resize(){
+ c.width=innerWidth;
+ c.height=innerHeight;
+}
+resize();
+addEventListener('resize',resize);
+addEventListener('keydown',e=>keys[e.key]=true);
+addEventListener('keyup',e=>keys[e.key]=false);
+addEventListener('blur',()=>{
+ for(const k in keys)keys[k]=false;
+});
+for(const [id,key] of [
+ ['left','ArrowLeft'],
+ ['right','ArrowRight'],
+ ['brake','ArrowDown']
+]){
+ const b=document.getElementById(id);
+ b.onpointerdown=e=>{
+  b.setPointerCapture(e.pointerId);
+  keys[key]=true;
+ };
+ b.onpointerup=b.onpointercancel=
+ b.onlostpointercapture=()=>keys[key]=false;
+}
+let last=performance.now();
+function frame(now){
+ const dt=Math.min((now-last)/1000,0.05);
+ last=now;
+ const w=c.width,h=c.height;
+ speed=Math.max(0,Math.min(240,speed+
+ (keys.ArrowDown?-180:35)*dt));
+ x+=(Number(!!keys.ArrowRight)-
+ Number(!!keys.ArrowLeft))*dt*1.5;
+ x=Math.max(-0.85,Math.min(0.85,x));
+ distance+=speed*dt/3600;
+ phase+=speed*dt*0.04;
+ ctx.fillStyle='#152442';
+ ctx.fillRect(0,0,w,h);
+ for(let y=Math.floor(h*0.35);y<h;y++){
+  const p=(y-h*0.35)/(h*0.65);
+  const road=w*(0.03+p*0.45);
+  const center=w/2;
+  const stripe=Math.floor(phase+12/(p+0.04))%2;
+  ctx.fillStyle=stripe?'#175331':'#21683c';
+  ctx.fillRect(0,y,w,1);
+  ctx.fillStyle='#30343c';
+  ctx.fillRect(center-road,y,road*2,1);
+  ctx.fillStyle=stripe?'#ffffff':'#dd3344';
+  ctx.fillRect(center-road,y,road*0.04,1);
+  ctx.fillRect(center+road-road*0.04,y,road*0.04,1);
+  if(stripe){
+   ctx.fillStyle='#eeeeee';
+   ctx.fillRect(center-2*p,y,4*p,1);
+  }
+ }
+ const carX=w/2+x*w*0.35;
+ const carY=h*0.77;
+ ctx.fillStyle='#080808';
+ ctx.fillRect(carX-39,carY,78,65);
+ ctx.fillStyle='#00aaff';
+ ctx.fillRect(carX-31,carY-15,62,72);
+ ctx.fillStyle='#102944';
+ ctx.fillRect(carX-23,carY-8,46,23);
+ ctx.fillStyle='#ff3333';
+ ctx.fillRect(carX-28,carY+43,15,8);
+ ctx.fillRect(carX+13,carY+43,15,8);
+ document.getElementById('score').textContent=
+ Math.round(speed)+' km/h | '+distance.toFixed(2)+' km';
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
